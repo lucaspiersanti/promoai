@@ -46,9 +46,9 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 
-# Modelos grandes (opcional - descomenta si los modelos son muy grandes)
-# modelos/*.joblib
-# modelos/*.pkl
+# Modelos grandes (descargar desde GitHub Releases)
+modelos/*.joblib
+modelos/*.pkl
 
 # Datos sensibles
 csvs/movimientos_reales.csv
@@ -56,8 +56,7 @@ csvs/*_real.csv
 database/backups/
 
 # Archivos grandes (descargar desde GitHub Releases)
-csvs/movimientos_presentados.csv
-csvs/proxima_categoria_compra.csv
+csvs/*.csv
 
 # Archivos temporales
 tmp/

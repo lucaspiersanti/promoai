@@ -1,15 +1,13 @@
 # 📊 Datos del Sistema PromoAI
 
-## 📁 Archivos Incluidos en el Repositorio
+## 📁 Archivos de Datos
 
-### ✅ Archivos Pequeños (incluidos)
+### 📦 Todos los Archivos CSV (descargar por separado)
+
+Todos los archivos de datos deben descargarse desde **GitHub Releases**:
+
 - **`movimientos_completos.csv`** (1.2 MB) - Datos procesados de movimientos
-- **`movimientos_completos_ipc.csv`** (1.4 MB) - Datos con índices de precios
-
-### 📦 Archivos Grandes (descargar por separado)
-
-Los siguientes archivos son demasiado grandes para GitHub y deben descargarse desde **GitHub Releases**:
-
+- **`movimientos_completos_ipc.csv`** (1.4 MB) - Datos con índices de precios  
 - **`movimientos_presentados.csv`** (64.7 MB) - Dataset principal para entrenamiento
 - **`proxima_categoria_compra.csv`** (27.9 MB) - Datos de categorías de compra
 
