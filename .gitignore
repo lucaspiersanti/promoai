@@ -55,6 +55,10 @@ csvs/movimientos_reales.csv
 csvs/*_real.csv
 database/backups/
 
+# Archivos grandes (descargar desde GitHub Releases)
+csvs/movimientos_presentados.csv
+csvs/proxima_categoria_compra.csv
+
 # Archivos temporales
 tmp/
 temp/
