@@ -1,0 +1,73 @@
+# Archivos de entorno
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencias
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribución / build
+/build
+/dist
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Base de datos local
+*.db
+*.sqlite
+*.sqlite3
+
+# Modelos grandes (opcional - descomenta si los modelos son muy grandes)
+# modelos/*.joblib
+# modelos/*.pkl
+
+# Datos sensibles
+csvs/movimientos_reales.csv
+csvs/*_real.csv
+database/backups/
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+.coverage
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

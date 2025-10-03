@@ -1,0 +1,148 @@
+# Configuración optimizada para producción
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: promoai_db_prod
+    environment:
+      POSTGRES_DB: promoai
+      POSTGRES_USER: promoai_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-promoai_secure_pass_2024}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - promoai_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: promoai_backend_prod
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://promoai_user:${POSTGRES_PASSWORD:-promoai_secure_pass_2024}@postgres:5432/promoai
+      - ML_SERVICE_URL=http://ml-service:8001
+      - DEBUG=False
+      - SECRET_KEY=${SECRET_KEY:-your-super-secret-key-change-this-in-production}
+    depends_on:
+      - postgres
+      - ml-service
+    volumes:
+      - ./csvs:/app/data:ro  # Solo lectura en producción
+    networks:
+      - promoai_network
+    restart: unless-stopped
+    deploy:
+      replicas: 2  # Múltiples instancias para alta disponibilidad
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  ml-service:
+    build: 
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: promoai_ml_prod
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./modelos:/app/models:ro  # Solo lectura en producción
+      - ./csvs:/app/data:ro
+    networks:
+      - promoai_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G  # Más memoria para ML
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=production
+    container_name: promoai_frontend_prod
+    ports:
+      - "80:3000"  # Puerto 80 para producción
+    environment:
+      - REACT_APP_API_URL=http://your-domain.com:8000  # Cambiar por tu dominio
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    networks:
+      - promoai_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.25'
+
+  # Nginx como proxy reverso (opcional)
+  nginx:
+    image: nginx:alpine
+    container_name: promoai_nginx_prod
+    ports:
+      - "443:443"  # HTTPS
+      - "80:80"     # HTTP redirect
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro  # Certificados SSL
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - promoai_network
+    restart: unless-stopped
+
+  # Redis para cache (opcional)
+  redis:
+    image: redis:alpine
+    container_name: promoai_redis_prod
+    ports:
+      - "6379:6379"
+    networks:
+      - promoai_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.1'
+
+volumes:
+  postgres_prod_data:
+    driver: local
+
+networks:
+  promoai_network:
+    driver: bridge
+
+# Configuración de logging para producción
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"

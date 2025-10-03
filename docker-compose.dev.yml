@@ -1,0 +1,77 @@
+# Configuración para desarrollo con hot-reload y debugging
+services:
+  postgres:
+    image: postgres:15
+    container_name: promoai_db_dev
+    environment:
+      POSTGRES_DB: promoai
+      POSTGRES_USER: promoai_user
+      POSTGRES_PASSWORD: promoai_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - promoai_network
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: promoai_backend_dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://promoai_user:promoai_pass@postgres:5432/promoai
+      - ML_SERVICE_URL=http://ml-service:8001
+      - DEBUG=True
+    depends_on:
+      - postgres
+      - ml-service
+    volumes:
+      - ./csvs:/app/data
+      - ./backend:/app  # Hot reload para desarrollo
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - promoai_network
+
+  ml-service:
+    build: 
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: promoai_ml_dev
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./modelos:/app/models
+      - ./csvs:/app/data
+      - ./ml-service:/app  # Hot reload para desarrollo
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+    networks:
+      - promoai_network
+
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: promoai_frontend_dev
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - CHOKIDAR_USEPOLLING=true  # Para hot reload en Windows
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src  # Hot reload para desarrollo
+      - ./frontend/public:/app/public
+    networks:
+      - promoai_network
+
+volumes:
+  postgres_dev_data:
+
+networks:
+  promoai_network:
+    driver: bridge

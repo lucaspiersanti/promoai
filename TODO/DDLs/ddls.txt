@@ -1,0 +1,95 @@
+-- public.cuenta definition
+
+-- Drop table
+
+-- DROP TABLE public.cuenta;
+
+CREATE TABLE public.cuenta (
+	nombre varchar(40) NULL,
+	nro_cuenta numeric(18) NULL,
+	cod_tipo_cuenta bpchar(1) NULL,
+	cod_producto_completo bpchar(6) NULL,
+	cod_grupo_afinidad int2 NULL,
+	cod_modelo_liquidacion bpchar(3) NULL,
+	ciclo_liquidacion int2 NULL
+);
+CREATE INDEX idx_cuenta_nombre ON public.cuenta USING btree (nombre);
+
+-- public.direccion_sucursal definition
+
+-- Drop table
+
+-- DROP TABLE public.direccion_sucursal;
+
+CREATE TABLE public.direccion_sucursal (
+	cod_banco int2 NULL,
+	cod_sucursal int2 NULL,
+	nombre_localidad varchar(15) NULL,
+	calle varchar(30) NULL,
+	numero varchar(5) NULL,
+	codigo_postal varchar(8) NULL
+);
+CREATE INDEX idx_direccion_sucursal_cod_banco ON public.direccion_sucursal USING btree (cod_banco);
+
+-- public.ipc_data definition
+
+-- Drop table
+
+-- DROP TABLE public.ipc_data;
+
+CREATE TABLE public.ipc_data (
+	fecha_ipc date NOT NULL,
+	ipc_mes numeric(5, 2) NULL,
+	ipc_acumulado numeric(5, 2) NULL,
+	CONSTRAINT ipc_data_pkey PRIMARY KEY (fecha_ipc)
+);
+
+-- public.movimiento_presentado definition
+
+-- Drop table
+
+-- DROP TABLE public.movimiento_presentado;
+
+CREATE TABLE public.movimiento_presentado (
+	nro_cuenta numeric(18) NULL,
+	nro_tarjeta varchar(20) NULL,
+	monto_movimiento numeric(18, 2) NULL,
+	fecha_movimiento date NULL,
+	nro_comprobante bpchar(8) NULL,
+	id_transaccion bpchar(15) NULL,
+	cantidad_cuotas_total int2 NULL,
+	nro_cuota int2 NULL,
+	cod_banco_usuario int2 NULL,
+	cod_sucursal_usuario int2 NULL,
+	cod_rubro bpchar(4) NULL,
+	nro_establecimiento_iso varchar(15) NULL,
+	nro_terminal bpchar(8) NULL,
+	ciudad_establecimiento varchar(13) NULL,
+	nro_microfilm varchar(23) NULL
+);
+CREATE INDEX idx_movimiento_presentado_nro_cuenta ON public.movimiento_presentado USING btree (nro_cuenta);
+
+-- public.rubro definition
+
+-- Drop table
+
+-- DROP TABLE public.rubro;
+
+CREATE TABLE public.rubro (
+	cod_rubro bpchar(4) NULL,
+	desc_rubro varchar(40) NULL
+);
+
+-- public.tarjeta definition
+
+-- Drop table
+
+-- DROP TABLE public.tarjeta;
+
+CREATE TABLE public.tarjeta (
+	nro_tarjeta varchar(20) NULL,
+	dni numeric(10) NULL,
+	fecha_nacimiento date NULL,
+	sexo bpchar(1) NULL
+);
+CREATE INDEX idx_tarjeta_nro_tarjeta ON public.tarjeta USING btree (nro_tarjeta);
