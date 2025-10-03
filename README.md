@@ -204,6 +204,28 @@ docker-compose exec backend bash
 4. **🧪 A/B Testing**: Comparación de efectividad de campañas
 5. **🤖 ML Avanzado**: Modelos adicionales (churn, categorías, LTV)
 
+## 🌐 Clonar y Ejecutar en Otra Computadora
+
+### Instalación desde GitHub
+
+```bash
+# 1. Clonar repositorio
+git clone https://github.com/TU_USUARIO/promoai.git
+cd promoai
+
+# 2. Descargar archivos grandes (si usas Git LFS)
+git lfs pull
+
+# 3. Iniciar sistema
+./start.bat
+# O: docker-compose up --build -d
+
+# 4. Cargar datos: http://localhost:8000/docs → POST /api/data/load-csv/
+# 5. Acceder: http://localhost:3000
+```
+
+**📋 Ver `GITHUB_SETUP.md` para instrucciones detalladas de configuración**
+
 ## 📞 Soporte y Troubleshooting
 
 Si encuentras problemas:
@@ -211,7 +233,7 @@ Si encuentras problemas:
 1. **Verificar logs**: `docker-compose logs -f`
 2. **Probar conectividad**: `python test_system.py`
 3. **Reiniciar servicios**: `docker-compose restart`
-4. **Revisar documentación**: Ver `DEPLOYMENT_GUIDE.md`
+4. **Revisar documentación**: Ver `DEPLOYMENT_GUIDE.md` y `GITHUB_SETUP.md`
 
 ---
 
