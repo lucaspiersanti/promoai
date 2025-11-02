@@ -65,13 +65,7 @@ promoAi-2/
 
 ## 🚀 Instalación Rápida
 
-### Opción 1: Script Automático (Recomendado)
-```bash
-# Ejecutar script de instalación completo
-./start.bat
-```
-
-### Opción 2: Docker Compose Manual
+### Opción 1: Docker Compose Manual
 ```bash
 # Construir e iniciar todos los servicios
 docker-compose up --build -d
@@ -83,7 +77,7 @@ docker-compose ps
 docker-compose logs -f
 ```
 
-### Opción 3: Desarrollo con Hot-Reload
+### Opción 2: Desarrollo con Hot-Reload
 ```bash
 # Para desarrollo con recarga automática
 docker-compose -f docker-compose.dev.yml up --build
@@ -112,12 +106,6 @@ curl -X POST "http://localhost:8000/api/data/load-csv/" \
      -H "accept: application/json"
 ```
 
-## 🧪 Verificar Funcionamiento
-```bash
-# Ejecutar suite de pruebas automáticas
-python test_system.py
-```
-
 ## 📋 API Endpoints Principales
 
 ### Clientes
@@ -133,86 +121,3 @@ python test_system.py
 - `GET /api/dashboard/` - Datos del dashboard ejecutivo
 - `GET /api/segments/` - Análisis de segmentación
 - `GET /api/health/` - Estado del sistema
-
-## 🔧 Comandos Útiles
-
-```bash
-# Ver logs de todos los servicios
-docker-compose logs -f
-
-# Ver logs de un servicio específico
-docker-compose logs -f backend
-
-# Reiniciar servicios
-docker-compose restart
-
-# Detener sistema completo
-docker-compose down
-
-# Limpiar volúmenes (CUIDADO: borra datos)
-docker-compose down -v
-
-# Entrar a un contenedor para debug
-docker-compose exec backend bash
-```
-
-## 💼 Casos de Uso Empresariales
-
-### Para Gerentes de Marketing
-- ✅ Identificar clientes de alto valor para programas VIP
-- ✅ Segmentar audiencias para campañas dirigidas
-- ✅ Calcular ROI de estrategias de marketing
-- ✅ Monitorear KPIs en tiempo real
-
-### Para Analistas de Datos
-- ✅ Realizar predicciones individuales y por lotes
-- ✅ Analizar patrones de comportamiento de clientes
-- ✅ Validar modelos con métricas de confianza
-- ✅ Exportar datos para análisis adicionales
-
-### Para Ejecutivos
-- ✅ Dashboard ejecutivo con métricas clave
-- ✅ Reportes automáticos de segmentación
-- ✅ Análisis de tendencias y oportunidades
-- ✅ Toma de decisiones basada en datos
-
-## 🔒 Características Técnicas
-
-### Escalabilidad
-- **Microservicios independientes** para fácil escalado
-- **Base de datos optimizada** con índices estratégicos
-- **API asíncrona** para alto rendimiento
-- **Contenedores Docker** para despliegue consistente
-
-### Seguridad
-- **Validación de datos** en frontend y backend
-- **Manejo robusto de errores** y excepciones
-- **Logs detallados** para auditoría y debugging
-- **Variables de entorno** para configuración segura
-
-### Mantenibilidad
-- **Código modular** y bien documentado
-- **Separación de responsabilidades** clara
-- **Documentación automática** de API con Swagger
-- **Tests automatizados** incluidos
-
-## 🚀 Próximos Pasos Recomendados
-
-1. **🔐 Autenticación**: Implementar JWT para múltiples usuarios
-2. **📧 Notificaciones**: Alertas automáticas por email/SMS
-3. **📄 Reportes PDF**: Exportación de análisis ejecutivos
-4. **🧪 A/B Testing**: Comparación de efectividad de campañas
-5. **🤖 ML Avanzado**: Modelos adicionales (churn, categorías, LTV)
-
-## 📞 Soporte y Troubleshooting
-
-Si encuentras problemas:
-
-1. **Verificar logs**: `docker-compose logs -f`
-2. **Probar conectividad**: `python test_system.py`
-3. **Reiniciar servicios**: `docker-compose restart`
-4. **Revisar documentación**: Ver `DEPLOYMENT_GUIDE.md`
-
----
-
-**El sistema está listo para producción y puede manejar miles de clientes con predicciones en tiempo real. La arquitectura modular permite agregar nuevas funcionalidades fácilmente.**
