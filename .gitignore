@@ -46,14 +46,22 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 
-# Modelos grandes (opcional - descomenta si los modelos son muy grandes)
-# modelos/*.joblib
-# modelos/*.pkl
+# Modelos grandes - NUNCA subir a Git
+modelos/*.joblib
+modelos/*.pkl
+modelos/
+/modelos
 
-# Datos sensibles
-csvs/movimientos_reales.csv
-csvs/*_real.csv
+# Datos sensibles - NUNCA subir CSVs
+*.csv
+csvs/
+/csvs
+csvs/*
 database/backups/
+
+# Archivos grandes en general
+*.joblib
+*.pkl
 
 # Archivos temporales
 tmp/
