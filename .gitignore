@@ -13,7 +13,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # Dependencias
-node_modules/
+**/node_modules/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -39,24 +39,21 @@ ehthumbs.db
 Thumbs.db
 
 # Docker
-.dockerignore
+# .dockerignore files should be tracked in version control
 
 # Base de datos local
 *.db
 *.sqlite
 *.sqlite3
 
-# Modelos grandes (descargar desde GitHub Releases)
-modelos/*.joblib
-modelos/*.pkl
+# Modelos grandes (opcional - descomenta si los modelos son muy grandes)
+# modelos/*.joblib
+# modelos/*.pkl
 
 # Datos sensibles
 csvs/movimientos_reales.csv
 csvs/*_real.csv
 database/backups/
-
-# Archivos grandes (descargar desde GitHub Releases)
-csvs/*.csv
 
 # Archivos temporales
 tmp/

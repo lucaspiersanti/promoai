@@ -21,30 +21,46 @@ const Navbar: React.FC = () => {
 
   const menuItems = [
     { path: '/', label: 'Dashboard', icon: <DashboardIcon /> },
-    { path: '/customers', label: 'Clientes', icon: <PeopleIcon /> },
-    { path: '/predictions', label: 'Predicciones', icon: <TrendingUpIcon /> },
+    // { path: '/customers', label: 'Clientes', icon: <PeopleIcon /> },
+    // { path: '/predictions', label: 'Predicciones', icon: <TrendingUpIcon /> },
     { path: '/segments', label: 'Segmentos', icon: <CategoryIcon /> },
     { path: '/campaigns', label: 'Campañas', icon: <CampaignIcon /> },
   ];
 
   return (
-    <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
+    <AppBar position="fixed" sx={{ 
+      zIndex: (theme) => theme.zIndex.drawer + 1,
+      background: 'linear-gradient(135deg, #1a1a1a 0%, #333333 100%)',
+      borderBottom: '3px solid #ffd700',
+      boxShadow: '0 4px 20px rgba(0,0,0,0.3)'
+    }}>
       <Toolbar>
-        <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-          PromoAI
+        <Typography variant="h5" component="div" sx={{ 
+          flexGrow: 1, 
+          fontWeight: 800,
+          color: '#ffd700',
+          textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+        }}>
+          ⚡ PromoAI
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
           {menuItems.map((item) => (
             <Button
               key={item.path}
-              color="inherit"
               startIcon={item.icon}
               onClick={() => navigate(item.path)}
               sx={{
-                backgroundColor: location.pathname === item.path ? 'rgba(255,255,255,0.1)' : 'transparent',
+                color: location.pathname === item.path ? '#1a1a1a' : 'white',
+                backgroundColor: location.pathname === item.path ? '#ffd700' : 'transparent',
+                fontWeight: location.pathname === item.path ? 700 : 500,
+                borderRadius: 2,
+                px: 2,
+                py: 1,
                 '&:hover': {
-                  backgroundColor: 'rgba(255,255,255,0.2)',
+                  backgroundColor: location.pathname === item.path ? '#ffed4e' : 'rgba(255,215,0,0.1)',
+                  transform: 'translateY(-1px)',
                 },
+                transition: 'all 0.2s ease-in-out',
               }}
             >
               {item.label}

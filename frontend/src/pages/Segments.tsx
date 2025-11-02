@@ -19,14 +19,14 @@ import {
   Schedule as ScheduleIcon,
   Lightbulb as LightbulbIcon,
 } from '@mui/icons-material';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getSegmentAnalysis, SegmentAnalysis } from '../services/api';
 
 const Segments: React.FC = () => {
-  const { data: segments = [], isLoading, error } = useQuery(
-    'segmentAnalysis',
-    getSegmentAnalysis
-  );
+  const { data: segments = [], isLoading, error } = useQuery({
+    queryKey: ['segmentAnalysis'],
+    queryFn: getSegmentAnalysis,
+  });
 
   const getSegmentColor = (segmentName: string) => {
     switch (segmentName) {

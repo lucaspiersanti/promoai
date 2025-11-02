@@ -15,8 +15,8 @@ function App() {
       <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 8 }}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/predictions" element={<Predictions />} />
+          {/* <Route path="/customers" element={<Customers />} /> */}
+          {/* <Route path="/predictions" element={<Predictions />} /> */}
           <Route path="/segments" element={<Segments />} />
           <Route path="/campaigns" element={<Campaigns />} />
         </Routes>

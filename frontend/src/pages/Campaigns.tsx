@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -17,13 +17,25 @@ import {
   Select,
   MenuItem,
   Alert,
+  Paper,
+  Slider,
+  Divider,
+  LinearProgress,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
 } from '@mui/material';
 import {
   Add as AddIcon,
   Campaign as CampaignIcon,
   TrendingUp as TrendingUpIcon,
   People as PeopleIcon,
+  Psychology as PsychologyIcon,
+  AttachMoney as AttachMoneyIcon,
+  ExpandMore as ExpandMoreIcon,
+  Lightbulb as LightbulbIcon,
 } from '@mui/icons-material';
+import CampaignIntelligence from '../components/CampaignIntelligence';
 
 interface Campaign {
   id: number;
@@ -34,6 +46,29 @@ interface Campaign {
   max_predicted_spending?: number;
   is_active: boolean;
   created_at: string;
+  estimated_roi?: number;
+  budget?: number;
+  reach?: number;
+}
+
+interface SegmentPrediction {
+  segment: string;
+  customer_count: number;
+  predicted_total_spending: number;
+  avg_predicted_spending: number;
+  confidence: number;
+  recommended_budget: number;
+  estimated_roi: number;
+}
+
+interface CampaignRecommendation {
+  id: string;
+  title: string;
+  description: string;
+  target_segments: string[];
+  priority: 'high' | 'medium' | 'low';
+  estimated_roi: number;
+  reasoning: string;
 }
 
 const Campaigns: React.FC = () => {
@@ -46,6 +81,9 @@ const Campaigns: React.FC = () => {
       min_predicted_spending: 500000,
       is_active: true,
       created_at: '2024-01-15',
+      estimated_roi: 24.5,
+      budget: 150000,
+      reach: 1250,
     },
     {
       id: 2,
@@ -143,264 +181,9 @@ const Campaigns: React.FC = () => {
         </Button>
       </Box>
 
-      {/* Estadísticas de Campañas */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Box>
-                  <Typography color="textSecondary" gutterBottom variant="body2">
-                    Campañas Activas
-                  </Typography>
-                  <Typography variant="h4">
-                    {activeCampaigns.length}
-                  </Typography>
-                </Box>
-                <CampaignIcon sx={{ fontSize: 40, color: '#4caf50' }} />
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        
-        <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Box>
-                  <Typography color="textSecondary" gutterBottom variant="body2">
-                    Total Campañas
-                  </Typography>
-                  <Typography variant="h4">
-                    {campaigns.length}
-                  </Typography>
-                </Box>
-                <TrendingUpIcon sx={{ fontSize: 40, color: '#1976d2' }} />
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        
-        <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Box>
-                  <Typography color="textSecondary" gutterBottom variant="body2">
-                    Segmentos Objetivo
-                  </Typography>
-                  <Typography variant="h4">
-                    {new Set(campaigns.map(c => c.target_segment)).size}
-                  </Typography>
-                </Box>
-                <PeopleIcon sx={{ fontSize: 40, color: '#ff9800' }} />
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-        
-        <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Box>
-                  <Typography color="textSecondary" gutterBottom variant="body2">
-                    ROI Estimado
-                  </Typography>
-                  <Typography variant="h4">
-                    15.2%
-                  </Typography>
-                </Box>
-                <TrendingUpIcon sx={{ fontSize: 40, color: '#9c27b0' }} />
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-
-      {/* Campañas Activas */}
-      <Typography variant="h5" gutterBottom>
-        Campañas Activas
-      </Typography>
+      {/* Inteligencia de Campañas */}
+      <CampaignIntelligence />
       
-      {activeCampaigns.length === 0 ? (
-        <Alert severity="info" sx={{ mb: 3 }}>
-          No hay campañas activas en este momento.
-        </Alert>
-      ) : (
-        <Grid container spacing={3} sx={{ mb: 4 }}>
-          {activeCampaigns.map((campaign) => (
-            <Grid item xs={12} md={6} key={campaign.id}>
-              <Card sx={{ height: '100%' }}>
-                <CardContent>
-                  <Box display="flex" justifyContent="space-between" alignItems="flex-start" mb={2}>
-                    <Typography variant="h6" component="div">
-                      {campaign.name}
-                    </Typography>
-                    <Chip
-                      label={campaign.target_segment}
-                      color={getSegmentColor(campaign.target_segment) as any}
-                      size="small"
-                    />
-                  </Box>
-                  
-                  <Typography variant="body2" color="text.secondary" paragraph>
-                    {campaign.description}
-                  </Typography>
-                  
-                  <Box mb={2}>
-                    {campaign.min_predicted_spending && (
-                      <Typography variant="body2">
-                        <strong>Gasto mínimo:</strong> ${campaign.min_predicted_spending.toLocaleString()}
-                      </Typography>
-                    )}
-                    {campaign.max_predicted_spending && (
-                      <Typography variant="body2">
-                        <strong>Gasto máximo:</strong> ${campaign.max_predicted_spending.toLocaleString()}
-                      </Typography>
-                    )}
-                    <Typography variant="body2" color="text.secondary">
-                      Creada: {new Date(campaign.created_at).toLocaleDateString()}
-                    </Typography>
-                  </Box>
-                  
-                  <Box display="flex" gap={1}>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="error"
-                      onClick={() => toggleCampaignStatus(campaign.id)}
-                    >
-                      Pausar
-                    </Button>
-                    <Button size="small" variant="outlined">
-                      Ver Detalles
-                    </Button>
-                  </Box>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      )}
-
-      {/* Campañas Inactivas */}
-      {inactiveCampaigns.length > 0 && (
-        <>
-          <Typography variant="h5" gutterBottom>
-            Campañas Inactivas
-          </Typography>
-          
-          <Grid container spacing={3}>
-            {inactiveCampaigns.map((campaign) => (
-              <Grid item xs={12} md={6} key={campaign.id}>
-                <Card sx={{ height: '100%', opacity: 0.7 }}>
-                  <CardContent>
-                    <Box display="flex" justifyContent="space-between" alignItems="flex-start" mb={2}>
-                      <Typography variant="h6" component="div">
-                        {campaign.name}
-                      </Typography>
-                      <Chip
-                        label={campaign.target_segment}
-                        color={getSegmentColor(campaign.target_segment) as any}
-                        size="small"
-                        variant="outlined"
-                      />
-                    </Box>
-                    
-                    <Typography variant="body2" color="text.secondary" paragraph>
-                      {campaign.description}
-                    </Typography>
-                    
-                    <Box display="flex" gap={1}>
-                      <Button
-                        size="small"
-                        variant="contained"
-                        color="success"
-                        onClick={() => toggleCampaignStatus(campaign.id)}
-                      >
-                        Activar
-                      </Button>
-                      <Button size="small" variant="outlined">
-                        Editar
-                      </Button>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </>
-      )}
-
-      {/* Dialog para Nueva Campaña */}
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>Crear Nueva Campaña</DialogTitle>
-        <DialogContent>
-          <Box sx={{ pt: 1 }}>
-            <TextField
-              fullWidth
-              label="Nombre de la Campaña"
-              value={newCampaign.name}
-              onChange={(e) => setNewCampaign({ ...newCampaign, name: e.target.value })}
-              sx={{ mb: 2 }}
-            />
-            
-            <TextField
-              fullWidth
-              label="Descripción"
-              multiline
-              rows={3}
-              value={newCampaign.description}
-              onChange={(e) => setNewCampaign({ ...newCampaign, description: e.target.value })}
-              sx={{ mb: 2 }}
-            />
-            
-            <FormControl fullWidth sx={{ mb: 2 }}>
-              <InputLabel>Segmento Objetivo</InputLabel>
-              <Select
-                value={newCampaign.target_segment}
-                onChange={(e) => setNewCampaign({ ...newCampaign, target_segment: e.target.value })}
-                label="Segmento Objetivo"
-              >
-                <MenuItem value="Alto Valor">Alto Valor</MenuItem>
-                <MenuItem value="Valor Medio">Valor Medio</MenuItem>
-                <MenuItem value="Valor Bajo">Valor Bajo</MenuItem>
-                <MenuItem value="Nuevo/Inactivo">Nuevo/Inactivo</MenuItem>
-              </Select>
-            </FormControl>
-            
-            <TextField
-              fullWidth
-              label="Gasto Mínimo (opcional)"
-              type="number"
-              value={newCampaign.min_predicted_spending}
-              onChange={(e) => setNewCampaign({ ...newCampaign, min_predicted_spending: e.target.value })}
-              sx={{ mb: 2 }}
-            />
-            
-            <TextField
-              fullWidth
-              label="Gasto Máximo (opcional)"
-              type="number"
-              value={newCampaign.max_predicted_spending}
-              onChange={(e) => setNewCampaign({ ...newCampaign, max_predicted_spending: e.target.value })}
-            />
-          </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenDialog(false)}>
-            Cancelar
-          </Button>
-          <Button 
-            onClick={handleCreateCampaign}
-            variant="contained"
-            disabled={!newCampaign.name || !newCampaign.target_segment}
-          >
-            Crear Campaña
-          </Button>
-        </DialogActions>
-      </Dialog>
     </Box>
   );
 };

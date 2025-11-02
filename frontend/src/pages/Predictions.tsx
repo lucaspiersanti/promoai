@@ -16,7 +16,7 @@ import {
   SelectChangeEvent,
   CircularProgress,
 } from '@mui/material';
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { predictSpending, PredictionRequest, PredictionResponse } from '../services/api';
 
 const Predictions: React.FC = () => {
@@ -33,7 +33,8 @@ const Predictions: React.FC = () => {
 
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
 
-  const predictionMutation = useMutation(predictSpending, {
+  const predictionMutation = useMutation({
+    mutationFn: predictSpending,
     onSuccess: (data) => {
       setPrediction(data);
     },

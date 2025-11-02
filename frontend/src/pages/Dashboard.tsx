@@ -4,6 +4,8 @@ import {
   Paper,
   Typography,
   Box,
+  Card,
+  CardContent,
 } from '@mui/material';
 import {
   People as PeopleIcon,
@@ -11,15 +13,12 @@ import {
   TrendingUp as TrendingUpIcon,
   Campaign as CampaignIcon,
 } from '@mui/icons-material';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getDashboardData } from '../services/api';
-
-// Tipos para los datos del dashboard
-interface CategoryAnalysisItem {
-  categories_count: number;
-  customer_count: number;
-  avg_spending: number;
-}
+import { 
+  formatCurrency, 
+  formatNumber
+} from '../utils/formatters';
 
 interface KPIData {
   total_customers: number;
@@ -28,18 +27,16 @@ interface KPIData {
   active_campaigns: number;
 }
 import KPICard from '../components/KPICard';
-// import SpendingChart from '../components/SpendingChart';
-// import SegmentChart from '../components/SegmentChart';
-// import AgeDistributionChart from '../components/AgeDistributionChart';
+import SpendingChart from '../components/SpendingChart';
+import SegmentChart from '../components/SegmentChart';
+import AgeDistributionChart from '../components/AgeDistributionChart';
 
 const Dashboard: React.FC = () => {
-  const { data: dashboardData, isLoading, error } = useQuery(
-    'dashboardData',
-    getDashboardData,
-    {
-      refetchInterval: 30000, // Refrescar cada 30 segundos
-    }
-  );
+  const { data: dashboardData, isLoading, error } = useQuery({
+    queryKey: ['dashboardData'],
+    queryFn: getDashboardData,
+    refetchInterval: 30000, // Refrescar cada 30 segundos
+  });
 
   if (isLoading) {
     return (
@@ -66,101 +63,172 @@ const Dashboard: React.FC = () => {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        Dashboard Ejecutivo
-      </Typography>
+      {/* Header con estilo negro/amarillo */}
+      <Paper sx={{ 
+        p: 3, 
+        mb: 4, 
+        background: 'linear-gradient(135deg, #1a1a1a 0%, #333333 100%)', 
+        color: 'white',
+        border: '2px solid #ffd700',
+        borderRadius: 3
+      }}>
+        <Typography variant="h3" sx={{ 
+          fontWeight: 800, 
+          color: '#ffd700',
+          textAlign: 'center',
+          textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+        }}>
+          📊 Dashboard Ejecutivo
+        </Typography>
+        <Typography variant="h6" sx={{ 
+          color: 'rgba(255,255,255,0.8)', 
+          textAlign: 'center',
+          mt: 1
+        }}>
+          Análisis en tiempo real de tu negocio
+        </Typography>
+      </Paper>
       
-      {/* KPIs Principales */}
+      {/* KPIs Principales con nuevo diseño */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} sm={6} md={3}>
-          <KPICard
-            title="Total Clientes"
-            value={kpis.total_customers?.toLocaleString() || '0'}
-            icon={<PeopleIcon />}
-            color="#1976d2"
-          />
+          <Card sx={{ 
+            background: 'linear-gradient(135deg, #1a1a1a 0%, #333333 100%)',
+            color: 'white',
+            border: '2px solid #ffd700',
+            '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 25px rgba(255,215,0,0.3)' }
+          }}>
+            <CardContent sx={{ textAlign: 'center', py: 3 }}>
+              <PeopleIcon sx={{ fontSize: 40, color: '#ffd700', mb: 1 }} />
+              <Typography variant="h4" sx={{ fontWeight: 800, color: '#ffd700', mb: 1 }}>
+                {formatNumber(kpis.total_customers || 0)}
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.8)' }}>
+                Total Clientes
+              </Typography>
+            </CardContent>
+          </Card>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
-          <KPICard
-            title="Gasto Promedio Predicho"
-            value={`$${kpis.average_predicted_spending?.toLocaleString() || '0'}`}
-            icon={<MoneyIcon />}
-            color="#2e7d32"
-          />
+          <Card sx={{ 
+            background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
+            color: 'white',
+            border: '2px solid #66bb6a',
+            '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 25px rgba(46,125,50,0.3)' }
+          }}>
+            <CardContent sx={{ textAlign: 'center', py: 3 }}>
+              <MoneyIcon sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'white', mb: 1 }}>
+                {formatCurrency(kpis.average_predicted_spending || 0)}
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.8)' }}>
+                Gasto Promedio Predicho
+              </Typography>
+            </CardContent>
+          </Card>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
-          <KPICard
-            title="Clientes Alto Valor"
-            value={kpis.high_value_customers?.toLocaleString() || '0'}
-            icon={<TrendingUpIcon />}
-            color="#ed6c02"
-          />
+          <Card sx={{ 
+            background: 'linear-gradient(135deg, #f57c00 0%, #ff9800 100%)',
+            color: 'white',
+            border: '2px solid #ffb74d',
+            '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 25px rgba(245,124,0,0.3)' }
+          }}>
+            <CardContent sx={{ textAlign: 'center', py: 3 }}>
+              <TrendingUpIcon sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'white', mb: 1 }}>
+                {formatNumber(kpis.high_value_customers || 0)}
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.8)' }}>
+                Clientes Alto Valor
+              </Typography>
+            </CardContent>
+          </Card>
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
-          <KPICard
-            title="Campañas Activas"
-            value={kpis.active_campaigns?.toString() || '0'}
-            icon={<CampaignIcon />}
-            color="#9c27b0"
-          />
+          <Card sx={{ 
+            background: 'linear-gradient(135deg, #9c27b0 0%, #ba68c8 100%)',
+            color: 'white',
+            border: '2px solid #ce93d8',
+            '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 25px rgba(156,39,176,0.3)' }
+          }}>
+            <CardContent sx={{ textAlign: 'center', py: 3 }}>
+              <CampaignIcon sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'white', mb: 1 }}>
+                {kpis.active_campaigns || 0}
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.8)' }}>
+                Campañas Activas
+              </Typography>
+            </CardContent>
+          </Card>
         </Grid>
       </Grid>
 
-      {/* Gráficos */}
+      {/* Gráficos con nuevo estilo */}
       <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, height: 400 }}>
-            <Typography variant="h6" gutterBottom>
-              Distribución de Gastos
-            </Typography>
-            {/* <SpendingChart data={dashboardData?.spending_distribution || []} /> */}
-            <Typography variant="body2" color="textSecondary">
-              Gráfico de distribución de gastos (temporalmente deshabilitado)
-            </Typography>
-          </Paper>
-        </Grid>
-        
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, height: 400 }}>
-            <Typography variant="h6" gutterBottom>
-              Segmentos de Clientes
-            </Typography>
-            {/* <SegmentChart data={dashboardData?.segments || []} /> */}
-            <Typography variant="body2" color="textSecondary">
-              Gráfico de segmentos de clientes (temporalmente deshabilitado)
-            </Typography>
-          </Paper>
-        </Grid>
-        
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, height: 400 }}>
-            <Typography variant="h6" gutterBottom>
-              Distribución por Edad
-            </Typography>
-            {/* <AgeDistributionChart data={dashboardData?.age_distribution || []} /> */}
-            <Typography variant="body2" color="textSecondary">
-              Gráfico de distribución por edad (temporalmente deshabilitado)
-            </Typography>
-          </Paper>
-        </Grid>
-        
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2, height: 400 }}>
-            <Typography variant="h6" gutterBottom>
-              Análisis de Categorías
-            </Typography>
-            <Box sx={{ p: 2 }}>
-              {(dashboardData?.category_analysis as CategoryAnalysisItem[] || []).map((item: CategoryAnalysisItem, index: number) => (
-                <Box key={index} sx={{ mb: 2 }}>
-                  <Typography variant="body2">
-                    <strong>{item.categories_count} categorías:</strong> {item.customer_count} clientes
-                  </Typography>
-                  <Typography variant="caption" color="textSecondary">
-                    Gasto promedio: ${item.avg_spending?.toLocaleString()}
-                  </Typography>
-                </Box>
-              ))}
+        {/* Gráfico principal - Distribución de Gastos */}
+        <Grid item xs={12}>
+          <Paper sx={{ 
+            p: 3, 
+            height: 450,
+            border: '2px solid #e0e0e0',
+            borderRadius: 3,
+            '&:hover': { 
+              borderColor: '#ffd700',
+              boxShadow: '0 4px 20px rgba(255,215,0,0.1)'
+            }
+          }}>
+            <Box display="flex" alignItems="center" mb={2}>
+              <MoneyIcon sx={{ mr: 1, color: '#1a1a1a' }} />
+              <Typography variant="h5" sx={{ fontWeight: 600, color: '#1a1a1a' }}>
+                Distribución de Gastos
+              </Typography>
             </Box>
+            <SpendingChart data={dashboardData?.spending_distribution || []} />
+          </Paper>
+        </Grid>
+        
+        {/* Gráficos secundarios */}
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ 
+            p: 3, 
+            height: 450,
+            border: '2px solid #e0e0e0',
+            borderRadius: 3,
+            '&:hover': { 
+              borderColor: '#ffd700',
+              boxShadow: '0 4px 20px rgba(255,215,0,0.1)'
+            }
+          }}>
+            <Box display="flex" alignItems="center" mb={2}>
+              <PeopleIcon sx={{ mr: 1, color: '#1a1a1a' }} />
+              <Typography variant="h5" sx={{ fontWeight: 600, color: '#1a1a1a' }}>
+                Segmentos de Clientes
+              </Typography>
+            </Box>
+            <SegmentChart data={dashboardData?.segments || []} />
+          </Paper>
+        </Grid>
+        
+        <Grid item xs={12} md={6}>
+          <Paper sx={{ 
+            p: 3, 
+            height: 450,
+            border: '2px solid #e0e0e0',
+            borderRadius: 3,
+            '&:hover': { 
+              borderColor: '#ffd700',
+              boxShadow: '0 4px 20px rgba(255,215,0,0.1)'
+            }
+          }}>
+            <Box display="flex" alignItems="center" mb={2}>
+              <TrendingUpIcon sx={{ mr: 1, color: '#1a1a1a' }} />
+              <Typography variant="h5" sx={{ fontWeight: 600, color: '#1a1a1a' }}>
+                Distribución por Edad
+              </Typography>
+            </Box>
+            <AgeDistributionChart data={dashboardData?.age_distribution || []} />
           </Paper>
         </Grid>
       </Grid>
