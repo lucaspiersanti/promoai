@@ -49,14 +49,12 @@ Thumbs.db
 # Modelos grandes - NUNCA subir a Git
 modelos/*.joblib
 modelos/*.pkl
-modelos/
-/modelos
 
 # Datos sensibles - NUNCA subir CSVs
 *.csv
-csvs/
-/csvs
-csvs/*
+csvs/*.csv
+csvs/movimientos_*
+csvs/proxima_*
 database/backups/
 
 # Archivos grandes en general
